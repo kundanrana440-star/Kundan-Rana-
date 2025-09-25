@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You ❤️</title>
+  <style>
+    :root{
+      --bg: #111827;
+      --card: #0b1220;
+      --accent: #ef476f;
+      --text: #fff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 20%, rgba(239,71,111,0.08), transparent 10%),
+        radial-gradient(1000px 500px at 90% 80%, rgba(99,102,241,0.06), transparent 10%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      padding:40px;
+      border-radius:18px;
+      text-align:center;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      backdrop-filter: blur(6px);
+      width:320px;
+    }
+
+    h1{
+      margin:0 0 18px 0;
+      font-size:28px;
+      letter-spacing:1px;
+    }
+
+    /* Heart shape (CSS) */
+    .heart {
+      width:120px;
+      height:120px;
+      position:relative;
+      margin: 0 auto 18px auto;
+      transform: rotate(-45deg);
+      background: linear-gradient(180deg, #ff6b93, #ef476f);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 8px 25px rgba(239,71,111,0.3), inset 0 -6px 18px rgba(255,255,255,0.06);
+      animation: beat 1s infinite ease-in-out;
+    }
+    .heart::before,
+    .heart::after{
+      content: "";
+      position: absolute;
+      width:120px;
+      height:120px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ff6b93, #ef476f);
+      top: -60px;
+      left: 0;
+      box-shadow: 0 8px 25px rgba(239,71,111,0.18);
+    }
+    .heart::after{
+      left: 60px;
+      top: 0;
+    }
+
+    /* Because of rotation, adjust position of pseudo elements */
+    .heart::before{ transform: translate(-60px,0); }
+    .heart::after{ transform: translate(0,-60px); }
+
+    @keyframes beat {
+      0% { transform: rotate(-45deg) scale(1); }
+      25% { transform: rotate(-45deg) scale(1.08); }
+      50% { transform: rotate(-45deg) scale(1); }
+      75% { transform: rotate(-45deg) scale(1.06); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .subtitle{
+      font-size:14px;
+      opacity:0.9;
+      margin-top:6px;
+    }
+
+    /* small responsive tweak */
+    @media (max-width:360px){
+      .card{ width:92%; padding:28px; }
+      .heart{ width:100px; height:100px; }
+      .heart::before, .heart::after{ width:100px; height:100px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="For You with heart">
+    <h1>For You</h1>
+    <div class="heart" aria-hidden="true"></div>
+    <div class="subtitle">Yeh chhota sa dil aapke liye ❤️</div>
+  </div>
+</body>
+</html>
